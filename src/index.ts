@@ -6,6 +6,7 @@ import { env } from './config/env'
 import { HttpError } from './lib/http-error'
 import authRoutes from './modules/auth/auth.routes'
 import bookingRoutes from './modules/booking/booking.routes'
+import stylistRoutes from './modules/stylist/stylist.routes'
 
 const app = new Hono()
 
@@ -27,6 +28,7 @@ app.get('/', (c) => {
 
 app.route('/auth', authRoutes)
 app.route('/bookings', bookingRoutes)
+app.route('/stylists', stylistRoutes)
 
 app.notFound((c) => {
   return c.json({ error: 'Not Found' }, 404)
